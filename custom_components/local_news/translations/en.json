@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Local News & Alerts",
+        "description": "Enter a UK postcode (or just the first half, e.g. SW1A) and how far around it to look. API keys are optional and unlock extra sensors.",
+        "data": {
+          "postcode": "Postcode",
+          "radius": "Radius",
+          "tomtom_api_key": "TomTom API key (road incidents)",
+          "ticketmaster_api_key": "Ticketmaster API key (events)"
+        },
+        "data_description": {
+          "tomtom_api_key": "Free from developer.tomtom.com. Adds accidents, closures, roadworks and jams.",
+          "ticketmaster_api_key": "Free from developer.ticketmaster.com. Adds gigs, shows and sports events."
+        }
+      }
+    },
+    "error": {
+      "invalid_postcode": "Postcode not found. Check it and try again.",
+      "cannot_connect": "Couldn't reach the postcode lookup service."
+    },
+    "abort": {
+      "already_configured": "This postcode is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Local News & Alerts options",
+        "data": {
+          "radius": "Radius",
+          "warning_region": "Met Office warning region",
+          "news_query": "Custom news search",
+          "scan_interval": "Update every",
+          "tomtom_api_key": "TomTom API key (road incidents)",
+          "ticketmaster_api_key": "Ticketmaster API key (events)",
+          "news_max_age_days": "Only show news from the last"
+        },
+        "data_description": {
+          "news_query": "Leave blank to search for your town. Example: \"Bath\" OR \"Keynsham\"",
+          "warning_region": "Guessed from your postcode. Scotland has several regions, so check this one.",
+          "news_max_age_days": "Older articles are hidden (default 7 days)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "news": {
+        "name": "News"
+      },
+      "weather_warnings": {
+        "name": "Weather warnings"
+      },
+      "flood_warnings": {
+        "name": "Flood warnings"
+      },
+      "travel": {
+        "name": "Travel disruption"
+      },
+      "events": {
+        "name": "Events"
+      }
+    }
+  }
+}
