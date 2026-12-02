@@ -60,42 +60,36 @@ triggers:
 ```
 
 ## Dashboard card
-Replace `sw1a_1aa` with your postcode. Check the exact entity IDs on the device page.
+The integration includes a table card, and it loads automatically, so there's nothing to add under Resources. Edit a dashboard, choose **Add card**, search for **Local News & Alerts**, or paste:
 
 ```yaml
-type: markdown
-title: Local
-content: >
-  {% set p = 'sensor.local_news_sw1a_1aa_' %}
-  {% set w = state_attr(p ~ 'weather_warnings', 'warnings') or [] %}
-  {% set f = state_attr(p ~ 'flood_warnings', 'warnings') or [] %}
-  {% set t = state_attr(p ~ 'travel_disruption', 'disruptions') or [] %}
-  {% set e = state_attr(p ~ 'events', 'events') or [] %}
-  {% set n = state_attr(p ~ 'news', 'articles') or [] %}
-
-  {% if w or f %}
-  ### ⚠️ Warnings
-  {% for x in w %}- **{{ x.level | upper }}**: [{{ x.title }}]({{ x.link }})
-  {% endfor %}{% for x in f %}- 🌊 {{ x.title }}
-  {% endfor %}
-  {% endif %}
-
-  {% if t %}
-  ### 🚗 Travel
-  {% for x in t[:6] %}- {{ x.title }}{% if x.delay_minutes %} (+{{ x.delay_minutes }} min){% endif %}{% if x.distance_km %}, {{ x.distance_km }} km{% endif %}
-  {% endfor %}
-  {% endif %}
-
-  ### 📰 News
-  {% for x in n[:6] %}- [{{ x.title }}]({{ x.link }}) · *{{ x.source }}*
-  {% endfor %}
-
-  {% if e %}
-  ### 🎟️ Events
-  {% for x in e[:5] %}- {{ x.date }}: [{{ x.title }}]({{ x.link }}) @ {{ x.venue }}
-  {% endfor %}
-  {% endif %}
+type: custom:local-news-card
 ```
+
+It finds your Local News sensors by itself and shows each one as a table with colour-coded severity badges:
+
+| Section | Columns |
+|---|---|
+| Weather warnings | Level · Warning · Issued |
+| Flood warnings | Severity · Area · River/sea · Raised |
+| Travel disruption | Type · Where · Impact (severity + delay) · Distance |
+| Events | Date · Event · Venue · Distance |
+| News | Headline · Source · Age |
+
+Click a section heading to open the sensor's details. On narrow screens the less important columns are hidden.
+
+Options (all optional):
+
+```yaml
+type: custom:local-news-card
+title: Around home              # defaults to the device name; use "" for no header
+sections: [weather_warnings, travel, news]   # which sections to show, and in what order
+max_rows: 5                     # rows per table
+hide_empty: true                # hide sections with nothing in them
+device_id: 0123abcd...          # only needed if you've added more than one postcode
+```
+
+If you've changed the card's files, refresh your browser (or clear the app cache) after updating.
 
 ## Limitations and ideas
 - News comes from a keyword search on your town, not the radius. If your town name is ambiguous (e.g. "Newport"), use a custom search.
